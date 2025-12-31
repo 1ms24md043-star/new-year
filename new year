@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live New Year Bloom 2026</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #050510; font-family: 'Arial', sans-serif; }
+        canvas { display: block; }
+
+        #overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .count-down {
+            font-size: 5rem;
+            font-weight: bold;
+            background: linear-gradient(to bottom, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .wish-text {
+            font-size: 2rem;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+            letter-spacing: 3px;
+            margin-top: 20px;
+            color: #00f2ff;
+            text-shadow: 0 0 15px #00f2ff;
+        }
+
+        .active .wish-text { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <div id="timer" class="count-down">00:00:00</div>
+        <div class="wish-text" id="wish">HAPPY NEW YEAR 2026</div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const timerEl = document.getElementById('timer');
+        const wishEl = document.getElementById('wish');
+
+        let particles = [];
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Particle Class for Flying Flowers/Petals
+        class Petal {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height - height;
+                this.size = Math.random() * 5 + 2;
+                this.speed = Math.random() * 2 + 1;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 2 - 1;
+                this.hue = Math.random() * 60 + 300; // Pinkish/Purple hues
+            }
+            update() {
+                this.y += this.speed;
+                this.x += Math.sin(this.angle * 0.05) * 2;
+                this.angle += this.spin;
+                if (this.y > height) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = `hsla(${this.hue}, 100%, 70%, 0.8)`;
+                
+                // Draw a simple heart/petal shape
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size * 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 100; i++) particles.push(new Petal());
+
+        // Live Countdown Logic
+        function updateClock() {
+            const now = new Date();
+            const nextYear = new Date('January 1, 2026 00:00:00');
+            const diff = nextYear - now;
+
+            if (diff <= 0) {
+                timerEl.innerHTML = "00:00:00";
+                document.getElementById('overlay').classList.add('active');
+                wishEl.innerHTML = "✨ THE MAGIC BEGINS ✨";
+                return;
+            }
+
+            const h = Math.floor(diff / (1000 * 60 * 60));
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            timerEl.innerHTML = 
+                `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        // Main Animation Loop
+        let rotation = 0;
+        function animate() {
+            ctx.fillStyle = 'rgba(5, 5, 16, 0.15)'; // Trail effect
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw the "Main Flying Flower" in the center
+            ctx.save();
+            ctx.translate(width / 2, height / 2);
+            ctx.rotate(rotation);
+            for (let i = 0; i < 8; i++) {
+                ctx.rotate(Math.PI / 4);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(100, -150, 200, 0);
+                ctx.quadraticCurveTo(100, 150, 0, 0);
+                ctx.strokeStyle = `hsla(${(rotation * 50) % 360}, 100%, 70%, 0.5)`;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Draw falling petals
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            rotation += 0.01;
+            updateClock();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live New Year Bloom 2026</title>
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #050510; font-family: 'Arial', sans-serif; }
+        canvas { display: block; }
+
+        #overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .count-down {
+            font-size: 5rem;
+            font-weight: bold;
+            background: linear-gradient(to bottom, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+        }
+
+        .wish-text {
+            font-size: 2rem;
+            opacity: 0;
+            transition: opacity 2s ease-in;
+            letter-spacing: 3px;
+            margin-top: 20px;
+            color: #00f2ff;
+            text-shadow: 0 0 15px #00f2ff;
+        }
+
+        .active .wish-text { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="overlay">
+        <div id="timer" class="count-down">00:00:00</div>
+        <div class="wish-text" id="wish">HAPPY NEW YEAR 2026</div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const timerEl = document.getElementById('timer');
+        const wishEl = document.getElementById('wish');
+
+        let particles = [];
+        let width, height;
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        // Particle Class for Flying Flowers/Petals
+        class Petal {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height - height;
+                this.size = Math.random() * 5 + 2;
+                this.speed = Math.random() * 2 + 1;
+                this.angle = Math.random() * 360;
+                this.spin = Math.random() * 2 - 1;
+                this.hue = Math.random() * 60 + 300; // Pinkish/Purple hues
+            }
+            update() {
+                this.y += this.speed;
+                this.x += Math.sin(this.angle * 0.05) * 2;
+                this.angle += this.spin;
+                if (this.y > height) this.reset();
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.angle * Math.PI / 180);
+                ctx.fillStyle = `hsla(${this.hue}, 100%, 70%, 0.8)`;
+                
+                // Draw a simple heart/petal shape
+                ctx.beginPath();
+                ctx.ellipse(0, 0, this.size, this.size * 2, 0, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 100; i++) particles.push(new Petal());
+
+        // Live Countdown Logic
+        function updateClock() {
+            const now = new Date();
+            const nextYear = new Date('January 1, 2026 00:00:00');
+            const diff = nextYear - now;
+
+            if (diff <= 0) {
+                timerEl.innerHTML = "00:00:00";
+                document.getElementById('overlay').classList.add('active');
+                wishEl.innerHTML = "✨ THE MAGIC BEGINS ✨";
+                return;
+            }
+
+            const h = Math.floor(diff / (1000 * 60 * 60));
+            const m = Math.floor((diff / (1000 * 60)) % 60);
+            const s = Math.floor((diff / 1000) % 60);
+
+            timerEl.innerHTML = 
+                `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        // Main Animation Loop
+        let rotation = 0;
+        function animate() {
+            ctx.fillStyle = 'rgba(5, 5, 16, 0.15)'; // Trail effect
+            ctx.fillRect(0, 0, width, height);
+
+            // Draw the "Main Flying Flower" in the center
+            ctx.save();
+            ctx.translate(width / 2, height / 2);
+            ctx.rotate(rotation);
+            for (let i = 0; i < 8; i++) {
+                ctx.rotate(Math.PI / 4);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(100, -150, 200, 0);
+                ctx.quadraticCurveTo(100, 150, 0, 0);
+                ctx.strokeStyle = `hsla(${(rotation * 50) % 360}, 100%, 70%, 0.5)`;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Draw falling petals
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            rotation += 0.01;
+            updateClock();
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
